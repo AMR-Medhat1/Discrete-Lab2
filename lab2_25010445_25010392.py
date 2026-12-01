@@ -8,7 +8,6 @@ Keep the function names unchanged: your code is tested automatically.
 
 # 1. Prime Number Checker
 def sieve(limit: int) -> list[int]:
-    # primes <= limit
     if limit < 2:
         return []
     primes_flag = [True] * (limit + 1)
@@ -21,6 +20,10 @@ def sieve(limit: int) -> list[int]:
         p += 1
 
     primes = []
+    for i in range(2, limit + 1):
+        if primes_flag[i]:
+            primes.append(i)
+    return primes
 
 
 def is_prime(n: int) -> bool:
@@ -100,7 +103,24 @@ def lcm_factorization(a: int, b: int) -> int:
 
 
 def main():
-    pass  # TODO: your program (input / output)
+    # 1. Prime Number Checker
+    limit = int(input("Enter upper limit for Sieve: "))
+    print("Primes up to", limit, ":", sieve(limit))
+
+    n = int(input("Enter a positive integer to check if prime: "))
+    print(f"Is {n} prime?:", is_prime(n))
+
+    # 2. Prime Factorization
+    num = int(input("Enter a positive integer to factorize: "))
+    print(f"Prime factors of {num}:", prime_factors(num))
+
+    # 3. GCD and LCM Computation
+    a = int(input("Enter first positive integer (a): "))
+    b = int(input("Enter second positive integer (b): "))
+    print("GCD (Euclid):", gcd_euclid(a, b))
+    print("LCM (Euclid):", lcm_euclid(a, b))
+    print("GCD (Factorization):", gcd_factorization(a, b))
+    print("LCM (Factorization):", lcm_factorization(a, b))
 
 
 if __name__ == "__main__":
